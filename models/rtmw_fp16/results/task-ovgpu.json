@@ -35,7 +35,7 @@
   "text": "points agree 496/496 of those shown"
  },
  "source": {
-  "by": "private working repo",
+  "by": "windows-model-zoo",
   "record": "raw/vision-task/runs/vision-task-a/rtmw_fp16/task-ovgpu/run1.json",
   "runner": "run_vision_task.py",
   "argv": [

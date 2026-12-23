@@ -35,7 +35,7 @@
   "text": "points agree 389/392 of those shown"
  },
  "source": {
-  "by": "private working repo",
+  "by": "windows-model-zoo",
   "record": "raw/vision-task/runs/vision-task-a/rtm_face_fp16/task-cuda16/run1.json",
   "runner": "run_vision_task.py",
   "argv": [
