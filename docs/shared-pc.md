@@ -14,7 +14,7 @@ one (exit 3) during another job's timing, when the feed is older than 3 min, or 
 killed when another job's lock appears and runs again from its start once the lock has been free 60 s (a suspended
 process would keep its memory). A step over 8 GB (`lock = true`) takes the lock as "(not a timing)", at most 30 min.
 Each list and chain keeps its note in `active\` while it runs. In the PC's night (`[zoo] night` in `zoo.toml`,
-`"20:45-05:30"` here, when other jobs' timings run), untimed steps and first passes start nothing: a step or run in
+`"20:45-05:30"` here), untimed steps and first passes start nothing: a step or run in
 flight is killed, its list ends `FAIL <step> (night 20:45-05:30)` or its chain `FAIL the night (20:45-05:30): ...`, the
 rest is not run, and this zoo's notes in `active\` are removed. `night = "none"` (or no `night`) means no night; timed
 sittings are not stopped by it.

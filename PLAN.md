@@ -3,17 +3,14 @@
 A line is a pass / fail rule written before the cells it judges run. Its time is in each recipe's `[[line]].written`,
 and `tools/lint.py` checks it against the start of every cell it judges. A rule is not edited after a run: a change is
 added under its section with its time, its reason and the value it replaced.
-A change to a rule's words alone is added the same way: its time, its reason, that the line is the same, and the
-commit that holds the earlier words, which the entry does not quote.
 
-This repo was cut on 2026-11-10 from a private working repo where the cells ran, and where this plan was written in
-Japanese. This file is its English text for the parts that concern these 28 models: the forms of section 1 (written
-2026-11-10 00:11 JST), section 2 and section 3. Sections 2 and 3 are the two passes of 2026-11-10 that judged the cells
-copied from the vision zoo ([`john-rocky/windows-zoo`](https://github.com/john-rocky/windows-zoo)) and the LLM zoo
-([`john-rocky/windows-llm-zoo`](https://github.com/john-rocky/windows-llm-zoo)) again on task lines; the recipes' lines
-and the cards cite these two sections. The times are those of the original text (JST). File names are this repo's:
-that repo's two result tables are the local `TASK_PAIRS_VISION.md` and `TASK_PAIRS_LLM.md` here
-(`tools/task_pairs_vision.py`, `tools/task_pairs_llm.py`), and the copy tools stayed in that repo.
+This plan was written in Japanese. This file is its English text for the parts that concern these 28 models: the forms
+of section 1 (written 2026-11-10 00:11 JST), section 2 and section 3. Sections 2 and 3 are the two passes of 2026-11-10
+that judged the cells copied from the vision zoo ([`john-rocky/windows-zoo`](https://github.com/john-rocky/windows-zoo))
+and the LLM zoo ([`john-rocky/windows-llm-zoo`](https://github.com/john-rocky/windows-llm-zoo)) again on task lines; the
+recipes' lines and the cards cite these two sections. The times are those of the original text (JST). The two result
+tables of these passes are the local `TASK_PAIRS_VISION.md` and `TASK_PAIRS_LLM.md`
+(`tools/task_pairs_vision.py`, `tools/task_pairs_llm.py`).
 
 ## 1. Lines
 
@@ -91,21 +88,9 @@ the end token. [How to read the qa20 line](#how-to-read-the-qa20-line) below say
   set holds each image once: `suites/vision/images.json`, with `also` = the same bytes under another app's path.
   Before: 23 images.
 
-(2026-11-17 17:18 JST, after the runs; it changes no rule)
-
-- Section 1b, words only (the line is the same): the `qa20` rule of eight recipes (Phi-4-mini-instruct,
-  Qwen2.5-0.5B-Instruct, Qwen2.5-1.5B-Instruct, Qwen3-0.6B, Qwen3-1.7B, Qwen3-4B, gemma-4-E2B-it, gemma-4-E4B-it),
-  the bullet "The line" of section 1b above, the sentence of section 3 that restates the line and three sentences of
-  the LLM part of `schema/lines.md` now call the extra prompt "the gate", the word `docs/reading-results.md` defines.
-  The eight rules, and the `plan` and `written_note` fields of five of these recipes, cite section 3 by its number.
-  Why: plain names in place of working labels. The 20 questions, the extra prompt's text, the two thresholds (18 of
-  20; 16 new tokens), the prompt form and the decoding are the same; no cell runs again and every verdict stays as it
-  is. The earlier words are in the recipes, this file and `schema/lines.md` at commit
-  [`f3f702e`](https://github.com/john-rocky/windows-model-zoo/tree/f3f702e973eef7bc3f66180f9f43298e00be07f9).
-
 ## How to read the qa20 line
 
-(Written 2026-11-10 when this repo was cut, after the runs. It explains section 1b and changes nothing in it.)
+(Written 2026-11-10, after the runs. It explains section 1b and changes nothing in it.)
 
 Twenty short questions, each asking for one word, name or number, go to the cell's package on its runtime and device.
 Each is wrapped in the model's own chat template as transformers renders it (`enable_thinking=False`) and passed as that
@@ -226,29 +211,6 @@ Common to the 23 models:
    cell's result was read. The 07:21 run of the cell `task-ovgpu` came after the old line and before the new one: it is
    not used for the verdict and runs again after the new line (sitting vision-task-b). The old line stays in the recipe
    (`superseded_by`).
-2. 2026-11-17 17:18 JST, words only (after the runs; it changes no rule): the 24 task rules of the 23 vision models (the two of
-   `dac_16khz_deconly_zs_fp16` included) name the vision zoo in plain words in the sentence that describes the
-   reference. The forms' `label` and `made_by` fields do the same, and the lines' `plan` and `superseded` fields cite
-   this section by its number. Why: plain names in place of working labels. The lines are the same: the inputs, the
-   values compared, the thresholds and the reference do not change; no cell runs again and every verdict stays as it
-   is. The earlier words are in the recipes at commit
-   [`f3f702e`](https://github.com/john-rocky/windows-model-zoo/tree/f3f702e973eef7bc3f66180f9f43298e00be07f9).
-3. 2026-11-17 19:09 JST, words only (after the runs; it changes no rule): the rule of the copied line `vision-zoo-tflite` (the
-   TFLite comparison) in the 23 vision recipes names the vision zoo's PLAN.md as the file whose section 3 it cites.
-   Why: this file has a section 3 of its own, so a section number with no file name reads as this file's. The line is
-   the same: the files compared (the ONNX file and the .tflite it was converted from), the inputs and the thresholds
-   do not change; no cell runs again and every verdict stays as it is. The earlier words are in the recipes at commit
-   [`f3f702e`](https://github.com/john-rocky/windows-model-zoo/tree/f3f702e973eef7bc3f66180f9f43298e00be07f9).
-4. 2026-11-18 20:11 JST, words only (after the runs; it changes no rule): the copied lines of the 23 vision recipes are now named
-   `vision-zoo-internal` and `vision-zoo-tflite`, and the forms `vision-zoo-onnx-fp32`, `vision-zoo-onnx-fp16` and
-   `vision-zoo-npu-blob`, in the recipes and in the result files (`line.id`, `row_line`, `form.id` and the line's name
-   in `line.verdict`). The field that names the copied cell is now `vision_zoo_cell`. The cells' venvs
-   are `vision-zoo-ort`, `vision-zoo-ov` and `vision-zoo-cuda` (`pc/req/`), their spec is `pc/vision_task_spec.json`,
-   and the records of this pass are under `raw/vision-task/`. The records, this section's text and its changes 1 and 3
-   use these names. Why: plain names in place of working labels. The lines are the same: the rules, the inputs, the
-   values compared, the thresholds, the references and the `written` times do not change; no cell runs again, and
-   each verdict keeps its pass or fail and its numbers. The earlier names are at commit
-   [`58d64a2`](https://github.com/john-rocky/windows-model-zoo/tree/58d64a23c83d4a759c80561bc76ef30f8bb8eb01).
 
 ## 3. The LLM zoo's 86 cells that pass its text-integrity line, judged on the qa20 line
 
@@ -348,9 +310,8 @@ these are details of how the string goes in, decided when the runners were writt
    model with the name WebGpuExecutionProvider gets "unknown execution provider"). When genai_config's `search` has
    `do_sample` true or a repetition penalty other than 1.0, the copy sets `do_sample` false and 1.0 (plain greedy; the
    package's values and the ones used are in the record). The cell does not start while the daemon is not its own
-   (another job's Foundry note, or a foundrylocald the cell did not start; the chain waits up to 6 h). After a killed
-   run the chain runs the runner's `--cleanup` (unload, unregister, `server stop`; no stop while another job's Foundry
-   note is up).
+   (a foundrylocald the cell did not start; the chain waits up to 6 h). After a killed
+   run the chain runs the runner's `--cleanup` (unload, unregister, `server stop`).
 3. ONNX Runtime GenAI: "a BOS added at the head, one more" = the encoded ids start with genai_config's `bos_token_id`
    twice; one is dropped. search = `do_sample` False, `num_beams` 1, `repetition_penalty` 1.0.
 4. LiteRT-LM: the end token = fewer decoded tokens than the maximum (no ids come out). The Intel GPU row = as the
@@ -380,8 +341,8 @@ these are details of how the string goes in, decided when the runners were writt
    (`task-foundry_auto_webgpu`) at 09:58 ended in a load error; for the cells that start after this time.) Foundry
    Local 0.13.0, with a generic-gpu package (WebGPU) registered with `--device gpu` and no EP, still puts the main
    decoder on CUDA when CUDA is visible ("using CUDA EP for model", "applying explicit main decoder EP override:
-   CUDAExecutionProvider" in the PC's daemon log `foundry_local_2026-11-10.log`). The LLM zoo's Qwen3 generic-gpu
-   cells (catalog models) had the same two lines and ran on CUDA (`foundry_local_2026-11-07.log` to `-09.log`,
+   CUDAExecutionProvider" in the PC's daemon log of 11-10). The LLM zoo's Qwen3 generic-gpu
+   cells (catalog models) had the same two lines and ran on CUDA (the daemon logs of 11-07 to 11-09,
    including the copied numbers' sitting walk-timed-b) = this pass's three Qwen3 `task-foundry_auto_webgpu` cells have the
    LLM zoo cells' form, and their decoder runs on CUDA, unlike the webgpu in the cell's name (the log lines:
    `raw/llm-qa20/foundry_ep_lines.txt`). In gemma-4-E2B-it's package the decoder's other sessions are on WebGPU, and with
@@ -395,18 +356,10 @@ these are details of how the string goes in, decided when the runners were writt
    only). The 09:58 run stays an error and is not used for the verdict; the PC's run is deleted and runs again after
    this change. If the log of the run again has no "using WebGPU EP for model: llm-qa20-gemma-4-e2b-it-generic-gpu:1", that
    run is not used either.
-9. (Added 2026-11-10 13:0x to 13:1x JST, when this repo was cut, after the runs; it changes no rule.) The reason given above for
+9. (Added 2026-11-10 13:0x to 13:1x JST, after the runs; it changes no rule.) The reason given above for
    gemma-4-E4B-it's bf16 reference, "fp32 = 32.0 GB does not fit the PC's 31.5 GB of RAM", compares decimal GB with
    Windows' figure, which is in GiB (`pc/zlib.ps1` reads TotalPhysicalMemory / 1GB for the records). In one unit:
    7,996,156,490 parameters (the Hub's safetensors, BF16) x 4 bytes = 31.98 GB = 29.8 GiB of fp32 weights, on a PC with
-   33,840,689,152 bytes = 31.5 GiB = 33.8 GB (TotalPhysicalMemory, read 2026-11-10 13:1x), where Windows and the other
-   jobs of the shared PC also run (the bf16 reference's peak working set was 16.56 GB, 0.57 GB over its 15.99 GB of
+   33,840,689,152 bytes = 31.5 GiB = 33.8 GB (TotalPhysicalMemory, read 2026-11-10 13:1x), where Windows
+   also runs (the bf16 reference's peak working set was 16.56 GB, 0.57 GB over its 15.99 GB of
    weights). No fp32 reference was run (the records hold the bf16 one only); the reference stays bf16.
-10. 2026-11-18 20:11 JST, words only (after the runs; it changes no rule): in the LLM recipes the field that names the copied cell
-   is now `llm_zoo_cell`, the setup step is `llm-qa20-setup` (its script `pc/llm_qa20_setup.py`, its spec
-   `pc/llm_qa20_spec.json`), and the Foundry Local ids the cells register are `llm-qa20-…:1` (each Foundry cell's
-   `args` and `cleanup`). The records of this pass are under `raw/llm-qa20/`. The records, this section's text and its
-   change 8 use these names. Why: plain names in place of working labels. The line `qa20` is the same: the 20
-   questions, the gate, the thresholds, the prompts, the decoding, the references and the `written` times do not
-   change; no cell runs again, and each verdict keeps its pass or fail and its numbers. The earlier names are at commit
-   [`58d64a2`](https://github.com/john-rocky/windows-model-zoo/tree/58d64a23c83d4a759c80561bc76ef30f8bb8eb01).

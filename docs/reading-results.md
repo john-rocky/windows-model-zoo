@@ -11,7 +11,7 @@ The result files, recipes and tools use short names for a few ideas.
 | `qa20` | the LLM check: 20 short questions |
 | gate | the extra LLM prompt that must end within 16 tokens |
 | sitting | one timed measuring session on the PC |
-| job | one piece of work on the shared PC; `job` in `zoo.toml` is this repo's name on the PC's lock and notes |
+| job | one piece of work on the PC; `job` in `zoo.toml` is this repo's name on the PC's lock and notes |
 | walk | one run of [reproduce.md](reproduce.md) from an empty folder |
 
 ## What the results cover
@@ -74,9 +74,7 @@ as values (the count by the answer key, the last part of an LLM `task-*` verdict
 `llm.task.key`), `run` how the cell ran, `form` the file or package (the copied LLM cells name it in `form.package`, the LLM
 `task-*` cells in `form.from`, the vision `task-*` cells the vision zoo's file in `form.path` and `form.detail`).
 `source.by` says who ran the cell: the vision zoo (`windows-zoo`), the LLM zoo (`windows-llm-zoo`),
-edge-llm-bench, Qualcomm AI Hub (the 60 `other-device` records), `private working repo`, the repo this
-one was cut from, where the `task-*` cells ran on 2026-11-10 (its PC folder, `C:\src\working-folder`, is in their
-records' paths), or `windows-model-zoo`, this repo, in one of the passes of the table below. A copied cell names its
+edge-llm-bench, Qualcomm AI Hub (the 60 `other-device` records), or `windows-model-zoo`, this repo, in one of the passes of the table below. A copied cell names its
 zoo's file in `source.migrated_from`. In the ids and paths of the recipes and the records (such as line, form and
 venv ids, the fields `vision_zoo_cell` and `llm_zoo_cell`, sitting names and folders), `vision-zoo` is the vision
 zoo and `llm-zoo` the LLM zoo; `vision-task` and `llm-qa20` are the two passes of 2026-11-10 that ran the

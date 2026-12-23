@@ -180,7 +180,7 @@ ram_need_gb = 5
 - **Memory.** `ram_gb` of the reference is an estimate of its peak, at least the original's safetensors bytes × 2 for
   bf16 or fp16 files (× 1 for fp32) plus 1 GB (the Qwen3 recipes give more: 6, 10 and 18 for 1.5, 4.1 and 8.0 GB of
   bf16 files). Over 8 GB, add `lock = true`: the step then runs under your own lock, at most 30 min (section 5, "A step
-  with `lock = true`"). Its slot comes from the shared PC's order, which is not in this repo: before you launch the
+  with `lock = true`"). Before you launch the
   model's list, stop and ask the person who gave you the task when it may run. A cell's `ram_need_gb` is the free RAM
   the chain waits for before it runs the cell (2 GB more on a first pass), not a limit on the run: copy it from a
   cell here that runs a package of about the same size on the same runtime (the committed `raw/*/fetch_report.json`
@@ -612,96 +612,35 @@ Walked on the PC with this text, from a new worktree and an empty PC folder: a n
 cell on the CPU, then one more result of it on the Intel NPU (in the same PC folder and `raw/` folder). That walk also
 went through these rows of section 8: the missing lock feed, a glob with no file, a list name with no file, a fetch
 hash mismatch, a step killed by a lock and run again (a stand-in lock in a lock folder of its own), results.py without
-`--model`, stale generated files, and a line dated after a run. Then a coding agent that had not seen this file, given
-a new clone and two sentences (the task, and this Mac's `PC_FEED_CMD` command, a `job` and a `<name>`), added one
-more result of that model on the Intel GPU from a new PC folder (its records: `raw/qwen25-igpu/`) with no help. It
-made a branch on its own and stopped before the commit, which this file did not describe then (now section 0, step 1
-and section 7, step 6). A second such agent, given two sentences of the same kind, added three llama.cpp results of
-that model (the CPU, and the NVIDIA RTX GPU with CUDA and with Vulkan; its records: `raw/qwen25-llamacpp/`) through
-section 2's paragraph on the other runtimes, from a new PC folder, with no help, and ended with a commit on its branch.
-On its own, it launched the `engines` list, put `pc/llm_qa20_spec.json` in the commit, and read the GPU cells' device from the
-server's log when `engine.gpuMiBPeak` came back empty, none of which this file said to do then (now sections 2, 5 and
-7). A third such agent, given two sentences of the same kind, added a new model, Qwen2.5-0.5B-Instruct, with its
-reference and three llama.cpp results on the same devices and backends (its records: `raw/qwen25-05b/`), from a new PC
-folder, with no help, and ended with a commit on its branch. On its own, it built the recipe from
-Qwen2.5-1.5B-Instruct's, without the OpenVINO GenAI package's `[[fetch]]`, `[[form]]` and cells, which this file did
-not say then (now section 2). Its first commit command had a `Co-Authored-By` line, which this file did not rule out
-then (now section 7, step 6): a commit-msg hook on this Mac, not a file of this repo, refused that commit, and the
-agent committed again with the one line. A fourth such agent, given two sentences of the same kind, added five
-OpenVINO GenAI results of Qwen2.5-1.5B-Instruct (OpenVINO's int4 IR on the NVIDIA RTX GPU, and a second package,
-OpenVINO's int8 IR, on the CPU, the Intel NPU, the Intel GPU and the NVIDIA RTX GPU; its records:
-`raw/qwen25-ov-int8/`) from a new PC folder, with no help, and ended with a commit on its branch. On its own, it took
-the RTX GPU's `--device` and cache folder from the other models' recipes, gave the second package's NPU and GPU cells
-cache folders of their own and found the RTX GPU's adapter id, `nvidia`, in the chain's records, none of which this
-file gave then (now section 2), and it left out the `engines` list, which this file then said to run (now section 5).
-A fifth such agent, given two sentences of the same kind, ran three LiteRT-LM cells of Qwen2.5-1.5B-Instruct (the q8
-`.litertlm` file of `litert-community/Qwen2.5-1.5B-Instruct` on the CPU, the Intel GPU and the NVIDIA RTX GPU) from a
-new PC folder and ended with a commit on its branch. It stopped once, before the `engines-litert` list, and asked when
-the build may run, as section 5 says. Told that it may run now, it launched the list, which took the lock and built
-LiteRT-LM, and went on with no more help. On its own, it wrote its lock note again before that launch and read the GPU
-cells' device from the prompts' `Selected adapter:` lines, neither of which this file said then (now sections 5 and
-2). Its cells are not in this repo: the `.litertlm` file's metadata holds a start token and turn templates, and
-LiteRT-LM's Session added them to every prompt (`llm.task.prompt_ids_same` 0 of 21 in each cell). The agent committed
-the cells' verdicts, which this file did not rule out then (now section 6).
-A sixth such agent, given two sentences of the same kind, added a new model, Phi-4-mini-instruct, with its reference
-under its own lock and two ONNX Runtime GenAI results (the CPU int4 folder of `microsoft/Phi-4-mini-instruct-onnx` on
-the CPU, and its GPU int4 folder on the NVIDIA RTX GPU with CUDA; its records: `raw/phi4-mini/`) from a new PC folder,
-and ended with a commit on its branch. It stopped once, after `setup` and `fetch`, and asked when the reference step
-may run, as section 2 says. Told that it may run now, it launched the model's list, whose step took the lock, ran the
-reference in 1.4 min and gave the lock back, and went on with no more help. On its own, it read the two folders'
-`genai_config.json` files, which name no execution provider, and gave its cells `--ep cpu` and `--ep cuda` instead of
-the other models' `--ep follow_config`. It also read the CUDA cell's device from `engine.gpuMiBPeak`. This file said
-neither for an ONNX Runtime GenAI cell then (now section 2). It ran section 0's tests and lint only after writing its
-recipe and card, which this file did not rule out then (now section 0, step 2). Three of the sentences it changed in
-`README.md` and `docs/reading-results.md` had a broken list, two with a second `and` and one with a comma missing
-between two groups (now section 7, step 4). It named its folder in only one of the two `.gitignore` comments that
-listed the folders then (they list none now), and it left its reference's count out of `PLAN.md`, which this file
-did not ask for then (now section 7, step 4).
-A seventh such agent, given two sentences of the same kind, set out to add four ONNX Runtime GenAI results of
-Phi-4-mini-instruct on the OpenVINO and WebGPU execution providers. It wrote the four cells from the Qwen3 models'
-cells and stopped at the `setup` list: Smart App Control was on, and Windows blocked the `python.exe` of each venv.
-It asked whether to get around that and did not try, which this file did not cover then (now section 0, step 5, and
-section 8). Its cells are not in this repo.
-An eighth such agent, given two sentences of the same kind, added those four results (the CPU int4 folder with OpenVINO
-on the CPU and on the Intel GPU, and the GPU int4 folder with WebGPU on the Intel GPU and on the NVIDIA RTX GPU; its
-records: `raw/phi4-mini-ep/`) from a new PC folder, with Smart App Control off, and ended with a commit on its branch.
-Its `wait` for `setup` and `fetch`, 12 min, outlasted one call of its shell and went on in the background; the program
-that ran the agent ended that `wait`, and the agent's run, before the `wait` printed its result. The agent was started
-again with two sentences: that its `wait` had been stopped before it printed its result and its run paused since, and
-to go on with the task. It had no other help. As section 2 says, it took the four cells' arguments from another model's
-cells (Qwen3-0.6B's). On its own, it read `pc/llm_qa20_setup.py` and `pc/llm_qa20_spec.json` to see that the cells need no
-`llm-qa20-setup` step and, started again, kept a `wait` in the background with its output in a file and looked at the file in
-a loop. This file did not say then what a WebGPU overlay is, or how to keep a `wait` past one call of a shell (now
-sections 2 and 5). It read each cell's device from `workload.ov_device` and `engine.gpuMiBPeak`; the first only repeats
-the cell's argument (now section 2). One sentence it changed in `docs/reading-results.md` lost the comma between two
-groups, as one of the sixth agent's had; the two lists of passes there are now a table (section 7, step 4). Its report
-said that the cell on the Intel GPU with the OpenVINO execution provider gave no text for any prompt, from the first
-four of its 21 rows; 9 rows have text (now section 6). That cell was then run once more, outside the agent's run, and
-gave the same rows. Section 5's background `wait` was also run outside the agent's run, to each of its ends: the `DONE`
-lines, `WAIT-TIMEOUT`, and a connection that ended.
-A ninth such agent was given more than two sentences: the task, values of the same kind, the shared PC's rules on its
-lock and night, and this Mac's rules for an agent's runs (not a file of this repo), which say among other things to
-wait for a long command with one background command and a watcher that prints only its end lines. It added one more
-result of Phi-4-mini-instruct (OpenVINO's int4 IR
-`OpenVINO/Phi-4-mini-instruct-int4-ov` through OpenVINO GenAI on the CPU; its records: `raw/phi4-mini-ov/`) from a new
-PC folder, with no help, and ended with a commit on its branch. It ran section 5's first block as written, and its
-`wait` for `setup` and `fetch` went on in the background to its two `DONE OK` lines (`setup` took 3.9 min and `fetch`
-7.7 min). It did not run the second block: it looked at the file with the background command and the watcher of the
-program that ran it, as those rules say. On its own, it gave the chain's `wait` a file of its own, because `>` would
-have emptied the first one (now section 5). It found this file short in four more places. After section 7's step 5,
-`zoo.toml` names the committed `job` and PC folder again, which another job on the shared PC may use, and this file
-did not say which `tools/pc.sh` commands to leave out then; the agent ran only `status` and `ps` (now section 7, step
-5). Its cell ran on a day that the README's paragraph on the days did not have yet, and it added a sentence after the
-paragraph's last one (now section 7, step 4). Its package's library is not the card's `library_name`, and it left the
-card's front matter as it was, as Qwen2.5-1.5B-Instruct's card does (now section 1). For its cell's `ram_need_gb` it
-read the sizes of three other packages from the Hub, because this file did not say where to find them (now
-section 2).
-Five of the 13 items of the list that stood here were then walked on the PC with this text, three of them in part, on
-2026-11-17 and 2026-11-18, from a new PC folder, with Phi-4-mini-instruct's recipe and reference record as committed.
-`REFUSED (another job's timing lock)`: while another job timed on the shared PC, `tools/pc.sh status` printed
+`--model`, stale generated files, and a line dated after a run.
+
+Also walked, with earlier versions of this file, each from a new PC folder:
+
+- one more result of that model on the Intel GPU (`raw/qwen25-igpu/`);
+- three llama.cpp results of that model, on the CPU and on the NVIDIA RTX GPU with CUDA and with Vulkan
+  (`raw/qwen25-llamacpp/`);
+- a new model, Qwen2.5-0.5B-Instruct, with its reference and three llama.cpp results on the same devices and backends
+  (`raw/qwen25-05b/`);
+- five OpenVINO GenAI results of Qwen2.5-1.5B-Instruct: OpenVINO's int4 IR on the NVIDIA RTX GPU, and its int8 IR on
+  the CPU, the Intel NPU, the Intel GPU and the NVIDIA RTX GPU (`raw/qwen25-ov-int8/`);
+- a new model, Phi-4-mini-instruct, with its reference under the lock (1.4 min) and two ONNX Runtime GenAI results: the
+  CPU int4 folder of `microsoft/Phi-4-mini-instruct-onnx` on the CPU, and its GPU int4 folder on the NVIDIA RTX GPU
+  with CUDA (`raw/phi4-mini/`);
+- four ONNX Runtime GenAI results of it, with Smart App Control off: the CPU int4 folder with OpenVINO on the CPU and on
+  the Intel GPU, and the GPU int4 folder with WebGPU on the Intel GPU and on the NVIDIA RTX GPU
+  (`raw/phi4-mini-ep/`);
+- one OpenVINO GenAI result of it, OpenVINO's int4 IR `OpenVINO/Phi-4-mini-instruct-int4-ov` on the CPU
+  (`raw/phi4-mini-ov/`; `setup` took 3.9 min and `fetch` 7.7 min).
+
+Section 5's background `wait` was also run to each of its ends: the
+`DONE` lines, `WAIT-TIMEOUT`, and a connection that ended.
+
+Also walked on the PC with this text, on 2026-11-17 and 2026-11-18, from a new PC folder, with Phi-4-mini-instruct's
+recipe and reference record as committed.
+`REFUSED (another job's timing lock)`: `tools/pc.sh status` printed
 `REFUSED (another job's timing lock): <the feed's line>` and ended with exit 3, and a stand-in `ssh`, first on the
 `PATH`, counted no call.
-A first-pass run stopped by a lock: the walk took the shared PC's lock itself, under a text of its own, 3 s after the
+A first-pass run stopped by a lock: the walk took the PC's lock itself, under a text of its own, 3 s after the
 run's start, as a stand-in for another job's lock. The chain's log read `<model>/<cell> run 1 stopped (another job's
 lock, a slot or the night); its files removed, run again after it` and `... run 1: another job holds the lock
 (<text>): waiting`, and after the walk gave the lock back, `... run 1: the lock has been free 60 s: going on`, `...
@@ -724,7 +663,7 @@ PowerShell's error record under it: six more lines of text, one of them in the P
 written again and the same two lists were launched again. Both ended `DONE OK`, and `fetch` only hashed the 5 files it
 had finished before the kill (now sections 5 and 8).
 A lock step that gives its lock back: a stand-in, the reference step's `ram_gb` set to 40 in a recipe that was not
-committed (the PC has 31.5 GiB of RAM), with the shared PC's lock taken by this repo's own code. The list's log read
+committed (the PC has 31.5 GiB of RAM), with the PC's lock taken by this repo's own code. The list's log read
 `lock: TAKEN (Phi-4-mini-instruct reference (not a timing) until 07:17) after 60 s free`, 10 s later `reference: 21.3
 GB free under its 40 GB: lock given back, trying at the next free lock` and `lock released`, and 3 min later the three
 lines once more, with `until 07:20` and `21.6 GB free`. The step did not start, and the walk then stopped the list

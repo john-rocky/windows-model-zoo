@@ -2,7 +2,7 @@
 
 A line is the pass / fail rule a cell is judged on. It is written before any run of the cells it judges, and its time
 goes into the recipe's `[[line]] written` (`tools/lint.py` compares it with each cell's start). The task lines below
-were written on 2026-11-10 at 00:11 JST, before any number of the private working repo's own cells.
+were written on 2026-11-10 at 00:11 JST, before any number of the `task-*` cells.
 
 The reference is the same model in fp32 on the PC's CPU (bf16 when it does not fit in fp32, said so in the recipe),
 run on the same inputs, with the same prompt and decode. Internal agreement (cosine, max |d|, token agreement) stays

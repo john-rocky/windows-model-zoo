@@ -74,7 +74,7 @@ tools/pc.sh launch 'pc\steps.ps1' '-List fetch'
 tools/pc.sh wait "$R\logs\setup.done,$R\logs\fetch.done" "$R\logs\setup.log,$R\logs\fetch.log" 3
 tools/pc.sh launch 'pc\steps.ps1' '-List engines'
 tools/pc.sh wait "$R\logs\engines.done" "$R\logs\engines.log" 2
-# 3. the LiteRT-LM build, under this zoo's own lock (a step over 8 GB: in the slot the shared PC's order gives)
+# 3. the LiteRT-LM build, under this zoo's own lock (a step over 8 GB)
 tools/pc.sh launch 'pc\steps.ps1' '-List engines-litert'
 tools/pc.sh wait "$R\logs\engines-litert.done" "$R\logs\engines-litert.log" 2
 # 4. each model's steps: the references (and the LLM setup: engines checked, files linked, Foundry packages)
@@ -101,8 +101,7 @@ printf '%s\n' "& '$R\pc\walk_check.ps1' -Lists setup,fetch,engines,engines-liter
 tools/pc.sh lock note ""
 ```
 
-Then one timed sitting of three of these cells between control rows of `rtmpose_s_fp16/task-cuda32`, in a slot the
-shared PC's order gives (the walk's second sitting held the lock for 9 min; its first stopped at the control head after
+Then one timed sitting of three of these cells between control rows of `rtmpose_s_fp16/task-cuda32` (the walk's second sitting held the lock for 9 min; its first stopped at the control head after
 5 min). `--known` is the median of several values of `task-cuda32` on the PC of the sitting, in the same power mode:
 `summary.value` of its `run<k>.json` files (step 5's first pass gives one; a sitting that stops at its control head
 gives four more, under `raw/<name>/control-warm/` and `raw/<name>/control-head/`; runs inside a lock can sit below
@@ -136,9 +135,9 @@ back in a window while another job waits (in a test lock folder).
 
 ### Not walked
 
-Not run from this repo yet: a window that gives the shared lock itself to another job (the walk's window gave back the
-lock of a test lock folder, `ZOO_PCUP`, and a stand-in took it there, while the walk kept the shared lock); a sitting
-with a window that ends with its control tail (the walk's was stopped on purpose near the end of its slot, before the
+Not run from this repo yet: a window that gives the PC's lock itself to another job (the walk's window gave back the
+lock of a test lock folder, `ZOO_PCUP`, and a stand-in took it there); a sitting
+with a window that ends with its control tail (the walk's was stopped on purpose before the
 tail, and is not a timing); a fixed slot in which another job takes the lock (in the walk's none came, and the chain
 took the lock back at the slot's give-up time); the night stop on a `lock = true` step (the night stop ran in a test
 lock folder with stand-in steps, under `ZOO_NIGHT`, and on 2026-11-17 on real steps, with the skill's text from a new
